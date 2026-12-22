@@ -12,6 +12,12 @@ Une interface complète pour Android Auto, dessinée avec Jetpack Compose, dans 
 
 *Captures faites avec des données d'exemple.*
 
+L'appli du téléphone :
+
+| Accueil | Fonds d'écran | Applis de l'encoche | Mode clair |
+| --- | --- | --- | --- |
+| ![Accueil](docs/telephone-accueil.webp) | ![Fonds d'écran](docs/telephone-fonds.webp) | ![Applis de l'encoche](docs/telephone-encoche.webp) | ![Mode clair](docs/telephone-clair.webp) |
+
 ## Avant d'installer
 
 - **Il faut le root** et un gestionnaire de modules Xposed (LSPosed ou Vector).

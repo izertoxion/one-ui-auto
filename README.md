@@ -12,6 +12,12 @@ A full replacement interface for Android Auto, drawn with Jetpack Compose in the
 
 *Screenshots use sample data.*
 
+The phone app:
+
+| Home | Wallpapers | Notch apps | Light mode |
+| --- | --- | --- | --- |
+| ![Home](docs/telephone-accueil.webp) | ![Wallpapers](docs/telephone-fonds.webp) | ![Notch apps](docs/telephone-encoche.webp) | ![Light mode](docs/telephone-clair.webp) |
+
 ## Before you install
 
 - **Root is required**, along with an Xposed module manager (LSPosed or Vector).
