@@ -6,11 +6,15 @@ A full replacement interface for Android Auto, drawn with Jetpack Compose in the
 
 ![Home](docs/accueil.webp)
 
-| Music | Calls |
+| A message | An incoming call |
 | --- | --- |
-| ![Music](docs/musique.webp) | ![Calls](docs/appels.webp) |
+| ![Message](docs/message.webp) | ![Incoming call](docs/appel.webp) |
+| **Light mode** | **Music** |
+| ![Light mode](docs/jour.webp) | ![Music](docs/musique.webp) |
+| **Calls** | |
+| ![Calls](docs/appels.webp) | |
 
-*Screenshots use sample data.*
+*The home, message, call and light mode screens were captured in the real Android Auto with the Desktop Head Unit. The message, the call and the location were simulated, and the music and calls screens use sample data.*
 
 The phone app:
 

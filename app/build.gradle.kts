@@ -11,8 +11,8 @@ android {
         applicationId = "com.oneui.auto"
         minSdk = 33
         targetSdk = 37
-        versionCode = 8
-        versionName = "2.5"
+        versionCode = 9
+        versionName = "2.5.1"
     }
 
     buildTypes {

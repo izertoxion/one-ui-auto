@@ -6,11 +6,15 @@ Une interface complète pour Android Auto, dessinée avec Jetpack Compose, dans 
 
 ![Accueil](docs/accueil.webp)
 
-| Musique | Appels |
+| Un message | Un appel entrant |
 | --- | --- |
-| ![Musique](docs/musique.webp) | ![Appels](docs/appels.webp) |
+| ![Message](docs/message.webp) | ![Appel entrant](docs/appel.webp) |
+| **Mode clair** | **Musique** |
+| ![Mode clair](docs/jour.webp) | ![Musique](docs/musique.webp) |
+| **Appels** | |
+| ![Appels](docs/appels.webp) | |
 
-*Captures faites avec des données d'exemple.*
+*L'accueil, le message, l'appel entrant et le mode clair ont été pris dans le vrai Android Auto, avec le simulateur de Google. Le message, l'appel et la position sont simulés ; les écrans Musique et Appels utilisent des données d'exemple.*
 
 L'appli du téléphone :
 
