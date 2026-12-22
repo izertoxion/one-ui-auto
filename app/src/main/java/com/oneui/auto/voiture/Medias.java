@@ -96,6 +96,7 @@ public final class Medias {
         actuel = null;
         try { if (lien != null) lien.disconnect(); } catch (Throwable ignore) {}
         lien = null;
+        lacher();
     }
 
     private String prefere;                 // lecteur choisi en touchant son icône
@@ -122,6 +123,35 @@ public final class Medias {
             lien = b[0];
             lien.connect();
         } catch (Throwable t) { Log.w("OneUIAuto", "passer à " + paquetVoulu + " : " + t); }
+    }
+
+    private android.media.browse.MediaBrowser soutien;
+    private final Runnable lacher = this::lacher;
+    private void lacher() {
+        fil.removeCallbacks(lacher);
+        try { if (soutien != null) soutien.disconnect(); } catch (Throwable ignore) {}
+        soutien = null;
+    }
+    /**
+     * Android refuse le son à un lecteur resté longtemps en arrière-plan : il reçoit « lecture » et retombe aussitôt en pause.
+     * On se relie donc à lui le temps qu'il démarre (il passe alors au premier plan avec nous), puis on donne l'ordre.
+     */
+    private void avecSoutien(Runnable ordre) {
+        final boolean[] fait = {false};
+        final Runnable unefois = () -> { if (!fait[0]) { fait[0] = true; try { ordre.run(); } catch (Throwable ignore) {} } };
+        if (joue || paquet == null) { unefois.run(); return; }
+        try {
+            java.util.List<android.content.pm.ResolveInfo> l = ctx.getPackageManager().queryIntentServices(new android.content.Intent("android.media.browse.MediaBrowserService").setPackage(paquet), 0);
+            if (l.isEmpty()) { unefois.run(); return; }
+            lacher();
+            soutien = new android.media.browse.MediaBrowser(ctx, new ComponentName(paquet, l.get(0).serviceInfo.name), new android.media.browse.MediaBrowser.ConnectionCallback() {
+                @Override public void onConnected() { unefois.run(); }
+                @Override public void onConnectionFailed() { unefois.run(); }
+            }, null);
+            soutien.connect();
+            fil.postDelayed(unefois, 1500);      // lecteur qui ne répond pas : l'ordre part quand même
+            fil.postDelayed(lacher, 12000);
+        } catch (Throwable t) { unefois.run(); }
     }
 
     /** Lance un élément choisi dans la liste d'un lecteur, et passe à ce lecteur. */
@@ -244,11 +274,12 @@ public final class Medias {
         try {
             PlaybackState s = actuel.getPlaybackState();
             if (s == null || (s.getActions() & PlaybackState.ACTION_PLAY_FROM_SEARCH) == 0) return false;
-            actuel.getTransportControls().playFromSearch(quoi, new android.os.Bundle());
+            MediaController.TransportControls t = actuel.getTransportControls();
+            avecSoutien(() -> t.playFromSearch(quoi, new android.os.Bundle()));
             return true;
         } catch (Throwable t) { return false; }
     }
-    public void jouer(long id) { noterSens(1); try { actuel.getTransportControls().skipToQueueItem(id); } catch (Throwable ignore) {} }
+    public void jouer(long id) { noterSens(1); try { MediaController.TransportControls t = actuel.getTransportControls(); avecSoutien(() -> t.skipToQueueItem(id)); } catch (Throwable ignore) {} }
     public void basculerAleatoire() { try { actuel.getTransportControls().sendCustomAction(aleatoire, null); } catch (Throwable ignore) {} }
     public void basculerRepeter() { try { actuel.getTransportControls().sendCustomAction(repeter, null); } catch (Throwable ignore) {} }
     /** null : l'appli ne propose pas ce bouton ; sinon, allumé ou non d'après son nom (« Lecture aléatoire activée »). */
@@ -261,7 +292,8 @@ public final class Medias {
     public Boolean repeterActif() { return allume(repeter); }
     public void lectureOuPause() {
         try {
-            if (joue) actuel.getTransportControls().pause(); else actuel.getTransportControls().play();
+            MediaController.TransportControls t = actuel.getTransportControls();
+            if (joue) t.pause(); else avecSoutien(t::play);
         } catch (Throwable ignore) {}
     }
 
