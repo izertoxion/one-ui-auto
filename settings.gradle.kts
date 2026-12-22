@@ -23,5 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "one-ui-auto"
-include(":app", ":module")
+include(":app")
  

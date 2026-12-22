@@ -32,18 +32,20 @@ L'appli du téléphone :
 
 ## Comment ça marche
 
-- `module/` : le module Xposed. Il fait le « câble » : Android Auto garde la connexion avec la voiture et lui transmet nos images et ses appuis. L'appli de Google n'est ni modifiée sur le disque ni redistribuée.
-- `app/` : l'appli. Elle dessine tout ce qu'on voit dans la voiture (`voiture/`) et contient les réglages sur le téléphone (`telephone/`).
+Un seul APK fait les deux :
+
+- `dev/izer/oneuiauto` : le module Xposed, chargé dans Android Auto. Il fait le « câble » : Android Auto garde la connexion avec la voiture et lui transmet nos images et ses appuis. L'appli de Google n'est ni modifiée sur le disque ni redistribuée.
+- `com/oneui/auto` : l'appli. Elle dessine tout ce qu'on voit dans la voiture (`voiture/`) et contient les réglages sur le téléphone (`telephone/`).
 
 ## Compiler
 
 JDK 21 et le SDK Android 37 :
 
 ```sh
-./gradlew :app:assembleRelease :module:assembleRelease
+./gradlew :app:assembleRelease
 ```
 
-Installe les deux APK, active le module pour Android Auto, donne les autorisations demandées par l'appli, puis force l'arrêt d'Android Auto.
+Installe l'APK, active One UI Auto pour Android Auto dans LSPosed ou Vector, donne les autorisations demandées par l'appli, puis force l'arrêt d'Android Auto.
 
 L'écran s'essaie aussi sans root ni voiture, avec la version de test :
 

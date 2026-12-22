@@ -252,11 +252,10 @@ fun PageEncoche(a: MainActivity) {
 @Composable
 fun PageAPropos(a: MainActivity, retour: () -> Unit) = CouiPage("À propos", onBack = retour, wide = isWideWindow()) {
     item(key = "logo") {
-        val module = remember { try { a.packageManager.getPackageInfo("dev.izer.oneuiauto", 0).versionName } catch (_: Throwable) { null } }
         AppInfoPreference("One UI Auto", "Version ${BuildConfig.VERSION_NAME}", Modifier.fillMaxWidth().padding(bottom = 16.dp), icon = { Logo(72.dp) })
         Groupe {
             item { BasicComponent(title = "Appli", endActions = { Valeur(BuildConfig.VERSION_NAME) }) }
-            item { BasicComponent(title = "Câble dans Android Auto", endActions = { Valeur(module ?: "Pas installé") }) }
+            item { BasicComponent(title = "Câble dans Android Auto", endActions = { Valeur(if (com.oneui.auto.voiture.EcranVoitureService.connecte) "Branché" else "Intégré") }) }
         }
     }
     item(key = "merci") {

@@ -11,8 +11,8 @@ android {
         applicationId = "com.oneui.auto"
         minSdk = 33
         targetSdk = 37
-        versionCode = 9
-        versionName = "2.5.1"
+        versionCode = 10
+        versionName = "2.6"
     }
 
     buildTypes {
@@ -50,4 +50,6 @@ dependencies {
     implementation(libs.coui.blur)
     implementation(libs.coui.icons)
     implementation(libs.coui.nav)
+    // le câble dans Android Auto (dev.izer.oneuiauto) : l'API Xposed est fournie par LSPosed ou Vector à l'exécution
+    compileOnly(files("libs/api-82.jar"))
 }

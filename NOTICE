@@ -13,6 +13,6 @@ Third-party work included in this repository:
 - Inter (https://github.com/rsms/inter), SIL Open Font License 1.1,
   Copyright (c) 2016 The Inter Project Authors. See licenses/Inter-OFL.txt.
 - Xposed Bridge API 82 (https://github.com/rovo89/XposedBridge), Apache License 2.0.
-  module/libs/api-82.jar, used at compile time only.
+  app/libs/api-82.jar, used at compile time only.
 
 Weather data: Open-Meteo (https://open-meteo.com), CC BY 4.0. Off by default.

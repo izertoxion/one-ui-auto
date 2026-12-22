@@ -32,18 +32,20 @@ The phone app:
 
 ## How it works
 
-- `module/` is the Xposed module. It acts as the "cable": Android Auto keeps its connection to the car and carries our picture out and the touches back. Google's app is neither modified on disk nor redistributed.
-- `app/` is the app. It draws everything shown in the car (`voiture/`) and holds the phone settings (`telephone/`).
+A single APK does both jobs:
+
+- `dev/izer/oneuiauto` is the Xposed module, loaded inside Android Auto. It acts as the "cable": Android Auto keeps its connection to the car and carries our picture out and the touches back. Google's app is neither modified on disk nor redistributed.
+- `com/oneui/auto` is the app. It draws everything shown in the car (`voiture/`) and holds the phone settings (`telephone/`).
 
 ## Build
 
 JDK 21 and Android SDK 37:
 
 ```sh
-./gradlew :app:assembleRelease :module:assembleRelease
+./gradlew :app:assembleRelease
 ```
 
-Install both APKs, enable the module for Android Auto, grant the permissions the app asks for, then force-stop Android Auto.
+Install the APK, enable One UI Auto for Android Auto in LSPosed or Vector, grant the permissions the app asks for, then force-stop Android Auto.
 
 The debug build can preview the car screen without root or a car:
 

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Logo : un volant, dont le moyeu est l'encoche de l'interface -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M28.5,54 A25.5,25.5 0 1 1 79.5,54 A25.5,25.5 0 1 1 28.5,54 Z M35.74,48.6 A19.1,19.1 0 0 1 72.26,48.6 Q72.86,51 70.46,51 C64,51 60,48.8 54,48.8 C48,48.8 44,51 37.54,51 Q35.14,51 35.74,48.6 Z M66.50,57.5 H70.38 Q72.78,57.5 72.08,59.9 A19.1,19.1 0 0 1 67.10,67.90 C64.30,67.70 63.50,65.70 63.50,63.30 V60.5 Q63.50,57.5 66.50,57.5 Z M41.50,57.5 H37.62 Q35.22,57.5 35.92,59.9 A19.1,19.1 0 0 0 40.90,67.90 C43.70,67.70 44.50,65.70 44.50,63.30 V60.5 Q44.50,57.5 41.50,57.5 Z" />
-</vector>
