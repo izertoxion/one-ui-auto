@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo : les vagues vertes de l'interface -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0H108V108H0Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="18" android:startY="18" android:endX="90" android:endY="60"><item android:offset="0" android:color="#101418" /><item android:offset="1" android:color="#17241D" /></gradient></aapt:attr></path>
+    <path android:pathData="M0,46C14,38 24,40 35,47C47,55 58,53 69,43C80,33 94,29 108,33V108H0Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="54" android:startY="38" android:endX="54" android:endY="100"><item android:offset="0" android:color="#1B7A3E" /><item android:offset="1" android:color="#A9DC22" /></gradient></aapt:attr></path>
+    <path android:pathData="M0,66C18,58 31,64 39,75C46,85 52,94 62,108H0Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="10" android:startY="70" android:endX="60" android:endY="96"><item android:offset="0" android:color="#149266" /><item android:offset="1" android:color="#0B5E3C" /></gradient></aapt:attr></path>
+</vector>

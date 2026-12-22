@@ -1,0 +1,57 @@
+# One UI Auto
+
+[English](README.md)
+
+Une interface complète pour Android Auto, dessinée avec Jetpack Compose, dans l'esprit de One UI : la carte, la musique, les appels, les messages et la météo, avec une encoche en bas d'où sortent les appels et les messages.
+
+![Accueil](docs/accueil.webp)
+
+| Musique | Appels |
+| --- | --- |
+| ![Musique](docs/musique.webp) | ![Appels](docs/appels.webp) |
+
+*Captures faites avec des données d'exemple.*
+
+## Avant d'installer
+
+- **Il faut le root** et un gestionnaire de modules Xposed (LSPosed ou Vector).
+- Développé pour **Android Auto 18.2** (18.2.664614 et 18.2.664624). Le module s'appuie sur des noms internes qui changent : une autre version peut ne pas marcher du tout.
+- Testé sur un Galaxy S26 Ultra avec le simulateur de Google (Desktop Head Unit). **Jamais testé dans une vraie voiture.**
+- L'interface est en français seulement.
+- Projet expérimental, sans aucune garantie. Fais tes réglages à l'arrêt et garde les yeux sur la route.
+
+## Comment ça marche
+
+- `module/` : le module Xposed. Il fait le « câble » : Android Auto garde la connexion avec la voiture et lui transmet nos images et ses appuis. L'appli de Google n'est ni modifiée sur le disque ni redistribuée.
+- `app/` : l'appli. Elle dessine tout ce qu'on voit dans la voiture (`voiture/`) et contient les réglages sur le téléphone (`telephone/`).
+
+## Compiler
+
+JDK 21 et le SDK Android 37 :
+
+```sh
+./gradlew :app:assembleRelease :module:assembleRelease
+```
+
+Installe les deux APK, active le module pour Android Auto, donne les autorisations demandées par l'appli, puis force l'arrêt d'Android Auto.
+
+L'écran s'essaie aussi sans root ni voiture, avec la version de test :
+
+```sh
+adb shell am start -n com.oneui.auto/.ApercuActivity --es taille 1280x720@160 --es ecran Musique
+```
+
+## Vie privée
+
+L'appli lit les notifications, les contacts et le journal d'appels pour les afficher. Rien n'est envoyé à l'auteur, il n'y a ni statistiques ni publicité. Internet sert à :
+
+- la météo, éteinte par défaut : la position est arrondie à 0,1° avant d'être envoyée à Open-Meteo et au service du téléphone qui trouve le nom de la ville ;
+- les vignettes dont l'adresse est donnée par ton lecteur de musique.
+
+La dictée passe par le service de reconnaissance vocale du téléphone.
+
+## Licence
+
+[Apache 2.0](LICENSE). Les éléments repris d'autres projets sont listés dans [NOTICE](NOTICE).
+
+Projet indépendant, sans lien avec Samsung ni Google. One UI est une marque de Samsung ; Android Auto, Google Maps et Waze sont des marques de Google.

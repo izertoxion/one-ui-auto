@@ -1,0 +1,18 @@
+One UI Auto
+Copyright 2026 izertoxion
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party work included in this repository:
+
+- COUI (https://github.com/suqi8/coui), Apache License 2.0.
+  app/src/main/java/com/oneui/auto/telephone/CouiBlur.kt, CouiPage.kt and MainPagerState.kt
+  are adapted from its guide and example app.
+- oneui-icons (https://github.com/OneUIProject/oneui-icons), MIT License,
+  Copyright (c) 2022 Yanndroid & BlackMesa123. Most icons in app/src/main/res/drawable
+  come from it, some of them modified. See licenses/oneui-icons-MIT.txt.
+- Inter (https://github.com/rsms/inter), SIL Open Font License 1.1,
+  Copyright (c) 2016 The Inter Project Authors. See licenses/Inter-OFL.txt.
+- Xposed Bridge API 82 (https://github.com/rovo89/XposedBridge), Apache License 2.0.
+  module/libs/api-82.jar, used at compile time only.
+
+Weather data: Open-Meteo (https://open-meteo.com), CC BY 4.0. Off by default.

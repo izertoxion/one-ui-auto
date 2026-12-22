@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- page du téléphone : couleurs du démarrage, avant que Compose dessine (mêmes fonds que COUI) -->
+    <style name="Telephone" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fond_telephone</item>
+        <item name="android:colorBackground">@color/fond_telephone</item>
+    </style>
+    <color name="fond_telephone">#F0F1F2</color>
+</resources>

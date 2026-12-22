@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+*.iml
+local.properties
+.DS_Store
+# jamais de clés, de certificats ni d'APK dans le dépôt
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.apk
