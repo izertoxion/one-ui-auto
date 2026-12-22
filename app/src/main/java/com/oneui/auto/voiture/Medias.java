@@ -138,8 +138,12 @@ public final class Medias {
      */
     private void avecSoutien(Runnable ordre) {
         final boolean[] fait = {false};
-        final Runnable unefois = () -> { if (!fait[0]) { fait[0] = true; try { ordre.run(); } catch (Throwable ignore) {} } };
+        final Runnable unefois = () -> { if (!fait[0] && actuel != null) { fait[0] = true; try { ordre.run(); } catch (Throwable ignore) {} } };
         if (joue || paquet == null) { unefois.run(); return; }
+        if (soutien != null && soutien.isConnected() && soutien.getServiceComponent().getPackageName().equals(paquet)) {   // déjà reliés : plusieurs appuis de suite
+            fil.removeCallbacks(lacher); fil.postDelayed(lacher, 12000);
+            unefois.run(); return;
+        }
         try {
             java.util.List<android.content.pm.ResolveInfo> l = ctx.getPackageManager().queryIntentServices(new android.content.Intent("android.media.browse.MediaBrowserService").setPackage(paquet), 0);
             if (l.isEmpty()) { unefois.run(); return; }
@@ -267,8 +271,8 @@ public final class Medias {
         return duree > 0 ? Math.min(p, duree) : p;
     }
 
-    public void precedent() { noterSens(-1); try { actuel.getTransportControls().skipToPrevious(); } catch (Throwable ignore) {} }
-    public void suivant() { noterSens(1); try { actuel.getTransportControls().skipToNext(); } catch (Throwable ignore) {} }
+    public void precedent() { noterSens(-1); try { avecSoutien(actuel.getTransportControls()::skipToPrevious); } catch (Throwable ignore) {} }
+    public void suivant() { noterSens(1); try { avecSoutien(actuel.getTransportControls()::skipToNext); } catch (Throwable ignore) {} }
     /** « Mets du Werenoi » : le lecteur cherche lui-même. Vrai s'il sait faire. */
     public boolean chercher(String quoi) {
         try {
